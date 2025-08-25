@@ -5,15 +5,27 @@ import java.time.LocalDate;
 
 import com.devsuperior.bds04.entities.Event;
 
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 public class EventDTO implements Serializable {
 	private static final long serialVersionUID = 1L;
-	
+
 	private Long id;
+
+	@NotBlank(message = "Campo requerido")
 	private String name;
+
+	@FutureOrPresent(message = "A data do evento não pode ser passada")
 	private LocalDate date;
 	private String url;
+
+	@NotNull(message = "Campo requerido")
+	@Positive(message = "Campo requerido")
 	private Long cityId;
-	
+
 	public EventDTO() {
 	}
 
@@ -24,7 +36,7 @@ public class EventDTO implements Serializable {
 		this.url = url;
 		this.cityId = cityId;
 	}
-	
+
 	public EventDTO(Event entity) {
 		id = entity.getId();
 		name = entity.getName();
