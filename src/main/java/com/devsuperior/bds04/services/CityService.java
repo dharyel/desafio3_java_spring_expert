@@ -22,4 +22,12 @@ public class CityService {
 
         return list.stream().map(entity -> new CityDTO(entity)).toList();
     }
+
+    @Transactional
+    public CityDTO insert(CityDTO dto) {
+        City entity = new City(null, dto.getName());
+        entity = this.repository.save(entity);
+
+        return new CityDTO(entity);
+    }
 }

@@ -1,7 +1,9 @@
 package com.devsuperior.bds04.tests;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.httpBasic;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.json.JacksonJsonParser;
@@ -27,19 +29,17 @@ public class TokenUtil {
 		params.add("client_id", clientId);
 		params.add("username", username);
 		params.add("password", password);
-		params.add("scope", ""); // Adicione esta linha
 
 		ResultActions result = mockMvc
 				.perform(post("/oauth2/token")
 						.params(params)
 						.with(httpBasic(clientId, clientSecret))
-						.contentType("application/x-www-form-urlencoded") // Adicione esta linha
-						.accept("application/json;charset=UTF-8"));
+						.accept("application/json;charset=UTF-8"))
+				.andExpect(status().isOk())
+				.andExpect(content().contentType("application/json;charset=UTF-8"));
 
-		// String resultString = result.andReturn().getResponse().getContentAsString();
 		String resultString = result.andReturn().getResponse().getContentAsString();
-		System.out.println("Token response: " + resultString);
-		System.out.println("Status: " + result.andReturn().getResponse().getStatus());
+
 		JacksonJsonParser jsonParser = new JacksonJsonParser();
 		return jsonParser.parseMap(resultString).get("access_token").toString();
 	}
